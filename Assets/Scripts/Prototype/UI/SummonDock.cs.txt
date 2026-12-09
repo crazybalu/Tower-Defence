@@ -1,0 +1,290 @@
+using UnityEngine;
+
+namespace Prototype
+{
+    /// <summary>
+    /// 候场区（8 槽）+ 召唤按钮 + 灵力显示：战斗内召唤入口（策划案 §4.3）。
+    /// 世界坐标布局在棋盘正下方一排；召唤按钮在右侧。
+    /// </summary>
+    public class SummonDock : MonoBehaviour
+    {
+        public static SummonDock Instance { get; private set; }
+
+        [Header("贴图（场景搭建器赋值）")]
+        [SerializeField] private Sprite slotSprite;   // 候场槽底框
+        [SerializeField] private Sprite buttonSprite;  // 召唤按钮底图
+        [SerializeField] private Sprite panelSprite;   // 召唤按钮面板（seedream 祥云面板）
+
+        /// <summary>候场槽灵兽登记表（null = 空槽）</summary>
+        private readonly SpiritBeast[] slots = new SpiritBeast[Balance.DockSlots];
+
+        private SpriteRenderer summonButton;
+        private TextMesh buttonLabel;
+        private TextMesh qiText;
+        private SpriteRenderer[] slotViews;
+        private float hintScanTimer;
+        private bool flashCooldown;   // 召唤失败红闪状态
+        private SpriteRenderer qiBarFill;   // 灵力进度条填充
+        private Vector3 summonBaseScale;    // 召唤按钮静息缩放
+        private float pressTimer;           // 按压缩放反馈剩余时间
+        private const float DockY = -4.8f;     // 候场行世界 y（上移避免灵兽/按钮被相机底边 -5.7 裁切）
+        private const float QiBarLeft = -5.4f; // 进度条左缘世界 x
+        private const float QiBarWidth = 1.4f; // 进度条满格世界宽度（不侵入槽 0）
+        private const float QiBarY = -5.35f;   // 进度条世界 y（候场行下方，仍高于相机底边 -5.7）
+
+        /// <summary>候场槽中心世界坐标（槽 0 在最左）</summary>
+        public Vector3 SlotWorld(int slot) => new Vector3(-3.5f + slot, DockY, 0f);
+
+        /// <summary>世界坐标 → 候场槽序号（不在候场区范围返回 false）</summary>
+        public bool TryGetSlotFromWorld(Vector3 world, out int slot)
+        {
+            slot = Mathf.RoundToInt(world.x + 3.5f);
+            // 校验：x 匹配槽位 ±0.5 且 y 在候场行 ±0.6
+            return slot >= 0 && slot < Balance.DockSlots && Mathf.Abs(world.y - DockY) < 0.6f;
+        }
+
+        /// <summary>查询槽内灵兽</summary>
+        public SpiritBeast SlotBeast(int slot) => slots[slot];
+
+        /// <summary>占用槽位</summary>
+        public void OccupySlot(int slot, SpiritBeast beast)
+        {
+            slots[slot] = beast;
+            beast.AssignToDock(slot);
+        }
+
+        /// <summary>清空槽位（仅当登记的仍是该灵兽时）</summary>
+        public void ClearSlot(int slot)
+        {
+            if (slot < 0 || slot >= slots.Length) return;
+            if (slots[slot] != null && slots[slot].DockSlot == slot)
+                slots[slot] = null;
+        }
+
+        /// <summary>运行时构建候场区视觉并订阅灵力变化</summary>
+        private void Start()
+        {
+            Instance = this;
+            BuildVisual();
+
+            // 运行时订阅灵力变化（搭建期 EconomyManager.Instance 尚未就绪）
+            EconomyManager.Instance.OnQiChanged += OnQiChanged;
+            OnQiChanged(EconomyManager.Instance.Qi);
+        }
+
+        /// <summary>构建候场区视觉（槽、灵力文字、召唤按钮）</summary>
+        private void BuildVisual()
+        {
+            slotViews = new SpriteRenderer[Balance.DockSlots];
+            for (int i = 0; i < Balance.DockSlots; i++)
+            {
+                // 每个槽：暗色底框
+                var go = new GameObject("Slot_" + i);
+                go.transform.SetParent(transform, false);
+                go.transform.position = SlotWorld(i);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = slotSprite;
+                sr.color = new Color(0.25f, 0.32f, 0.35f, 0.85f);
+                sr.sortingOrder = 5;
+                slotViews[i] = sr;
+            }
+
+            // 灵力文字（左端）
+            var qiGo = new GameObject("QiText");
+            qiGo.transform.SetParent(transform, false);
+            qiGo.transform.position = new Vector3(-5.4f, DockY, 0f);
+            qiText = MakeText(qiGo, "灵力 50", 44);
+            qiText.anchor = TextAnchor.MiddleLeft;
+
+            // 灵力进度条：暗底 + 按比例缩放填充（策划案 §4.3 灵力可视化）
+            var barBgGo = new GameObject("QiBarBg");
+            barBgGo.transform.SetParent(transform, false);
+            barBgGo.transform.position = new Vector3(QiBarLeft + QiBarWidth * 0.5f, QiBarY, 0f);
+            var barBg = barBgGo.AddComponent<SpriteRenderer>();
+            barBg.sprite = buttonSprite; // seedream 按钮牌作进度条底槽
+            barBg.color = new Color(0.15f, 0.2f, 0.25f, 0.9f);
+            barBg.sortingOrder = 5;
+            // uibutton 裁边后主体宽高比约 0.52，scale y 0.6 → 可见条高约 0.3
+            barBg.transform.localScale = new Vector3(QiBarWidth, 0.6f, 1f);
+            var barFillGo = new GameObject("QiBarFill");
+            barFillGo.transform.SetParent(transform, false);
+            barFillGo.transform.position = new Vector3(QiBarLeft, QiBarY, 0f);
+            qiBarFill = barFillGo.AddComponent<SpriteRenderer>();
+            qiBarFill.sprite = buttonSprite;
+            qiBarFill.color = new Color(0.4f, 0.85f, 0.9f, 0.95f);
+            qiBarFill.sortingOrder = 6;
+            qiBarFill.transform.localScale = new Vector3(0.001f, 0.44f, 1f);
+
+            // 召唤按钮（右端）
+            var btnGo = new GameObject("SummonButton");
+            btnGo.transform.SetParent(transform, false);
+            btnGo.transform.position = new Vector3(5.9f, DockY, 0f);
+            summonButton = btnGo.AddComponent<SpriteRenderer>();
+            // 优先 seedream 祥云面板贴图，缺失时回退程序化按钮
+            summonButton.sprite = panelSprite != null ? panelSprite : buttonSprite;
+            summonButton.color = Color.white;
+            summonButton.sortingOrder = 6;
+            summonBaseScale = panelSprite != null ? new Vector3(3.6f, 1.6f, 1f) : new Vector3(1.8f, 0.9f, 1f);
+            summonButton.transform.localScale = summonBaseScale;
+            var btnCol = btnGo.AddComponent<BoxCollider2D>();
+            btnCol.size = new Vector2(3.4f / summonBaseScale.x, 0.85f / summonBaseScale.y); // 抵消缩放的命中盒
+            // 独立按钮组件接收点击（不依赖父级消息传递）
+            var button = btnGo.AddComponent<SummonButton>();
+            button.dock = this;
+            // 文字挂候场区根节点：按钮非均匀缩放会拉伸字形，故不随按钮父子关系
+            var lblGo = new GameObject("Label");
+            lblGo.transform.SetParent(transform, false);
+            lblGo.transform.position = new Vector3(5.9f, DockY, 0f);
+            buttonLabel = MakeText(lblGo, "召唤", 40);
+            // 灵力订阅统一在 Start() 中进行（此处订阅会导致重复回调）
+        }
+
+        /// <summary>生成一个 TextMesh（中文字体）</summary>
+        private TextMesh MakeText(GameObject go, string text, int size)
+        {
+            var tm = go.AddComponent<TextMesh>();
+            tm.text = text;
+            tm.fontSize = size;
+            tm.characterSize = 0.11f;
+            tm.anchor = TextAnchor.MiddleCenter;
+            tm.alignment = TextAlignment.Center;
+            tm.color = Color.white;
+            PrototypeAssets.ApplyFont(tm);
+            var mr = go.GetComponent<MeshRenderer>();
+            mr.sortingOrder = 25;
+            return tm;
+        }
+
+        /// <summary>灵力刷新：文字 + 按钮可用态（灰=灵力不足/已结算 亮=可召唤）</summary>
+        private void OnQiChanged(float qi)
+        {
+            if (qiText != null) qiText.text = "灵力 " + Mathf.FloorToInt(qi);
+            // 进度条：向显示满格值填充，超出钳满（策划案 §11.2）
+            if (qiBarFill != null)
+            {
+                float ratio = Mathf.Clamp01(qi / Balance.QiBarFull);
+                qiBarFill.transform.localScale = new Vector3(Mathf.Max(0.001f, QiBarWidth * ratio), 0.44f, 1f);
+                qiBarFill.transform.position = new Vector3(QiBarLeft + QiBarWidth * ratio * 0.5f, QiBarY, 0f);
+            }
+            // 胜负已定后按钮恒为禁用灰，避免看起来仍可点击
+            bool affordable = CheapestCost() <= qi && !GameManager.Instance.IsOver;
+            if (summonButton != null && !flashCooldown)
+                summonButton.color = affordable ? Color.white : new Color(0.35f, 0.35f, 0.35f, 0.95f);
+        }
+
+        /// <summary>编队中最便宜召唤成本（判断"一分灵力都没有"场景）</summary>
+        private float CheapestCost()
+        {
+            float min = float.MaxValue;
+            foreach (var b in BeastDatabase.Team) min = Mathf.Min(min, b.summonCost);
+            return min;
+        }
+
+        /// <summary>召唤入口（由 SummonButton 点击回调）</summary>
+        public void TrySummon()
+        {
+            // 胜负已定：红闪提示不可召唤（静默返回会让用户误以为按钮失灵）
+            if (GameManager.Instance.IsOver)
+            {
+                FlashButton(new Color(0.9f, 0.2f, 0.2f));
+                return;
+            }
+
+            // 找第一个空槽；候场已满时红闪提示（策划案边界情况）
+            int slot = System.Array.IndexOf(slots, null);
+            if (slot < 0)
+            {
+                FlashButton(new Color(0.9f, 0.2f, 0.2f));
+                return;
+            }
+
+            // 随机抽一只编队灵兽，尝试扣灵力
+            var data = BeastDatabase.Team[Random.Range(0, BeastDatabase.Team.Length)];
+            if (!EconomyManager.Instance.TrySpend(data.summonCost))
+            {
+                FlashButton(new Color(0.9f, 0.2f, 0.2f));
+                return;
+            }
+
+            var beast = SpiritBeast.Create(data, PrototypeAssets.GetBeastSprite(data.spriteKey), SlotWorld(slot));
+            OccupySlot(slot, beast);
+        }
+
+        /// <summary>召唤按钮按压缩放反馈（策划案 §11.2 交互打磨）</summary>
+        public void PunchButton()
+        {
+            pressTimer = 0.12f;
+            summonButton.transform.localScale = summonBaseScale * 0.9f;
+        }
+
+        /// <summary>按钮红闪 0.3 秒（召唤失败反馈）</summary>
+        private void FlashButton(Color c)
+        {
+            flashCooldown = true;
+            summonButton.color = c;
+            Invoke(nameof(RestoreButton), 0.3f);
+        }
+
+        /// <summary>红闪结束后恢复按灵力着色</summary>
+        private void RestoreButton()
+        {
+            flashCooldown = false;
+            OnQiChanged(EconomyManager.Instance.Qi);
+        }
+
+        /// <summary>定期扫描候场区：同种同级对闪烁合成提示（策划案 §4.4 合成引导）</summary>
+        private void Update()
+        {
+            // 召唤按钮按压回弹（策划案 §11.2 交互打磨）
+            if (pressTimer > 0f)
+            {
+                pressTimer -= Time.deltaTime;
+                if (pressTimer <= 0f) summonButton.transform.localScale = summonBaseScale;
+            }
+
+            hintScanTimer -= Time.deltaTime;
+            if (hintScanTimer > 0f) return;
+            hintScanTimer = 0.5f;
+
+            // 候场槽描边按占用灵兽品阶着色，空槽恢复暗底（策划案 §5.1 品质分级）
+            for (int i = 0; i < slots.Length; i++)
+            {
+                slotViews[i].color = slots[i] != null
+                    ? RarityUtil.GetColor(slots[i].Data.rarity) * new Color(1f, 1f, 1f, 0.9f)
+                    : new Color(0.25f, 0.32f, 0.35f, 0.85f);
+            }
+
+            // 统计每种（id+level）出现的灵兽
+            for (int i = 0; i < slots.Length; i++)
+            {
+                var a = slots[i];
+                if (a == null) continue;
+                bool pairFound = false;
+                for (int j = 0; j < slots.Length; j++)
+                {
+                    // 找到另一只同种同级的灵兽 → 两者都显示提示
+                    var b = slots[j];
+                    if (j != i && b != null && b.Data.id == a.Data.id && b.BattleLevel == a.BattleLevel)
+                    {
+                        pairFound = true;
+                        break;
+                    }
+                }
+                a.SetMergeHint(pairFound);
+            }
+        }
+    }
+
+    /// <summary>召唤按钮点击接收组件（挂在按钮 GameObject 上）</summary>
+    public class SummonButton : MonoBehaviour
+    {
+        public SummonDock dock;
+
+        /// <summary>点击转发给候场区，并触发按压缩放反馈</summary>
+        private void OnMouseDown()
+        {
+            dock.PunchButton();
+            dock.TrySummon();
+        }
+    }
+}

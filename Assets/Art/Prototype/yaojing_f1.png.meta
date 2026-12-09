@@ -1,0 +1,743 @@
+fileFormatVersion: 2
+guid: 912338227fa5c824cb3b9e223b4162fc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 460514621701148107
+    second: yaojing_f1_0
+  - first:
+      213: 1016505932331983274
+    second: yaojing_f1_1
+  - first:
+      213: -2434810534707287996
+    second: yaojing_f1_2
+  - first:
+      213: 8227637426681965775
+    second: yaojing_f1_3
+  - first:
+      213: 2052706706516013221
+    second: yaojing_f1_4
+  - first:
+      213: 4570167359581985924
+    second: yaojing_f1_5
+  - first:
+      213: 2750331956877656347
+    second: yaojing_f1_6
+  - first:
+      213: 8408051144583037348
+    second: yaojing_f1_7
+  - first:
+      213: 1803239294488350129
+    second: yaojing_f1_8
+  - first:
+      213: -1601605637758808385
+    second: yaojing_f1_9
+  - first:
+      213: -6435078523483822622
+    second: yaojing_f1_10
+  - first:
+      213: 3376143940833932968
+    second: yaojing_f1_11
+  - first:
+      213: -3281972910796476402
+    second: yaojing_f1_12
+  - first:
+      213: -7438516874679082443
+    second: yaojing_f1_13
+  - first:
+      213: -3530040405588819438
+    second: yaojing_f1_14
+  - first:
+      213: 7359637287389942757
+    second: yaojing_f1_15
+  - first:
+      213: -2730347414585545747
+    second: yaojing_f1_16
+  - first:
+      213: 1943180245456998183
+    second: yaojing_f1_17
+  - first:
+      213: 570833239812152871
+    second: yaojing_f1_18
+  - first:
+      213: -7086012059248835837
+    second: yaojing_f1_19
+  - first:
+      213: -3336168832277199903
+    second: yaojing_f1_20
+  - first:
+      213: 7318354436954650135
+    second: yaojing_f1_21
+  - first:
+      213: 8036402820358299987
+    second: yaojing_f1_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yaojing_f1_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 15
+        width: 917
+        height: 916
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcdce58cb93146600800000000000000
+      internalID: 460514621701148107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_1
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 915
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa1a9b082ca5b1e00800000000000000
+      internalID: 1016505932331983274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_2
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 903
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 448a46708b0d53ed0800000000000000
+      internalID: -2434810534707287996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_3
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 884
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc661ec5a07e2270800000000000000
+      internalID: 8227637426681965775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_4
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 596
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0f2f5bfddac7c10800000000000000
+      internalID: 2052706706516013221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_5
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 599
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48c18ffeffe7c6f30800000000000000
+      internalID: 4570167359581985924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_6
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 589
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b110918c7542b2620800000000000000
+      internalID: 2750331956877656347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_7
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 580
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a1403ed7f56fa470800000000000000
+      internalID: 8408051144583037348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_8
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 578
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd01099594660910800000000000000
+      internalID: 1803239294488350129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_9
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 415
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe8f1b7824f5c9e0800000000000000
+      internalID: -1601605637758808385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_10
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 421
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5600a6d2202b6a0800000000000000
+      internalID: -6435078523483822622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_11
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 367
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a67effc6097ade20800000000000000
+      internalID: 3376143940833932968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_12
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 335
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e007589b6071472d0800000000000000
+      internalID: -3281972910796476402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_13
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 341
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532210d305415c890800000000000000
+      internalID: -7438516874679082443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_14
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 327
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2124a1e34f6c20fc0800000000000000
+      internalID: -3530040405588819438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_15
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 275
+        width: 18
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e3d89eae1fa22660800000000000000
+      internalID: 7359637287389942757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_16
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 85
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: debe8301e7bdb1ad0800000000000000
+      internalID: -2730347414585545747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_17
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 55
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72f4509432097fa10800000000000000
+      internalID: 1943180245456998183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_18
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 59
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e1df4aec10ce700800000000000000
+      internalID: 570833239812152871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_19
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 39
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 303c65e439d69ad90800000000000000
+      internalID: -7086012059248835837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_20
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 15
+        width: 102
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e343617f1c83b1d0800000000000000
+      internalID: -3336168832277199903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_21
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 52
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 716f51b0694009560800000000000000
+      internalID: 7318354436954650135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yaojing_f1_22
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 20
+        width: 40
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 351676359c9078f60800000000000000
+      internalID: 8036402820358299987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yaojing_f1_0: 460514621701148107
+      yaojing_f1_1: 1016505932331983274
+      yaojing_f1_10: -6435078523483822622
+      yaojing_f1_11: 3376143940833932968
+      yaojing_f1_12: -3281972910796476402
+      yaojing_f1_13: -7438516874679082443
+      yaojing_f1_14: -3530040405588819438
+      yaojing_f1_15: 7359637287389942757
+      yaojing_f1_16: -2730347414585545747
+      yaojing_f1_17: 1943180245456998183
+      yaojing_f1_18: 570833239812152871
+      yaojing_f1_19: -7086012059248835837
+      yaojing_f1_2: -2434810534707287996
+      yaojing_f1_20: -3336168832277199903
+      yaojing_f1_21: 7318354436954650135
+      yaojing_f1_22: 8036402820358299987
+      yaojing_f1_3: 8227637426681965775
+      yaojing_f1_4: 2052706706516013221
+      yaojing_f1_5: 4570167359581985924
+      yaojing_f1_6: 2750331956877656347
+      yaojing_f1_7: 8408051144583037348
+      yaojing_f1_8: 1803239294488350129
+      yaojing_f1_9: -1601605637758808385
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

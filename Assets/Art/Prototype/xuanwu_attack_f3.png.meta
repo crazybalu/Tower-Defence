@@ -1,0 +1,535 @@
+fileFormatVersion: 2
+guid: 7c4488e1c60778249b03ad0b16e14d12
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8531362906418317609
+    second: xuanwu_attack_f3_0
+  - first:
+      213: 5734390932105267692
+    second: xuanwu_attack_f3_1
+  - first:
+      213: 4457465437586964898
+    second: xuanwu_attack_f3_2
+  - first:
+      213: -7578716913908850969
+    second: xuanwu_attack_f3_3
+  - first:
+      213: 1001462019769244882
+    second: xuanwu_attack_f3_4
+  - first:
+      213: 7794397985943864844
+    second: xuanwu_attack_f3_5
+  - first:
+      213: -3525072352415364572
+    second: xuanwu_attack_f3_6
+  - first:
+      213: 7241506444749001568
+    second: xuanwu_attack_f3_7
+  - first:
+      213: 2509708525388940875
+    second: xuanwu_attack_f3_8
+  - first:
+      213: -1333408766813057334
+    second: xuanwu_attack_f3_9
+  - first:
+      213: 8911917519042027221
+    second: xuanwu_attack_f3_10
+  - first:
+      213: -4458095459940712800
+    second: xuanwu_attack_f3_11
+  - first:
+      213: 824742871226993201
+    second: xuanwu_attack_f3_12
+  - first:
+      213: 2020601370219485286
+    second: xuanwu_attack_f3_13
+  - first:
+      213: 1668675463162682508
+    second: xuanwu_attack_f3_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 14
+        width: 484
+        height: 482
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 929020fbc5d756670800000000000000
+      internalID: 8531362906418317609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_1
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 24
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce90b5fab26a49f40800000000000000
+      internalID: 5734390932105267692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_2
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 32
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a1c3f5e2391cdd30800000000000000
+      internalID: 4457465437586964898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_3
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 28
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eed73dde1df2d690800000000000000
+      internalID: -7578716913908850969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_4
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 28
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dc1468a668e5ed00800000000000000
+      internalID: 1001462019769244882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_5
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 14
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c064436fba34b2c60800000000000000
+      internalID: 7794397985943864844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_6
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 27
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42a4bb24f5d641fc0800000000000000
+      internalID: -3525072352415364572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_7
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 14
+        width: 41
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06357fd8ebffe7460800000000000000
+      internalID: 7241506444749001568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_8
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 22
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b46c3995b9644d220800000000000000
+      internalID: 2509708525388940875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_9
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 14
+        width: 94
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace47b19ac7ce7de0800000000000000
+      internalID: -1333408766813057334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_10
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 18
+        width: 17
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5de941624cd7dab70800000000000000
+      internalID: 8911917519042027221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_11
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 24
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aeb3779cc9a122c0800000000000000
+      internalID: -4458095459940712800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_12
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 28
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13a458e8543127b00800000000000000
+      internalID: 824742871226993201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_13
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 24
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66899989d3e9a0c10800000000000000
+      internalID: 2020601370219485286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: xuanwu_attack_f3_14
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 14
+        width: 37
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8cd8332e73582710800000000000000
+      internalID: 1668675463162682508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      xuanwu_attack_f3_0: 8531362906418317609
+      xuanwu_attack_f3_1: 5734390932105267692
+      xuanwu_attack_f3_10: 8911917519042027221
+      xuanwu_attack_f3_11: -4458095459940712800
+      xuanwu_attack_f3_12: 824742871226993201
+      xuanwu_attack_f3_13: 2020601370219485286
+      xuanwu_attack_f3_14: 1668675463162682508
+      xuanwu_attack_f3_2: 4457465437586964898
+      xuanwu_attack_f3_3: -7578716913908850969
+      xuanwu_attack_f3_4: 1001462019769244882
+      xuanwu_attack_f3_5: 7794397985943864844
+      xuanwu_attack_f3_6: -3525072352415364572
+      xuanwu_attack_f3_7: 7241506444749001568
+      xuanwu_attack_f3_8: 2509708525388940875
+      xuanwu_attack_f3_9: -1333408766813057334
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,847 @@
+fileFormatVersion: 2
+guid: 3dd4e468bd687f64da575196e7e15c83
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6699434898728154020
+    second: pixiu_f1_0
+  - first:
+      213: 8446629338494831748
+    second: pixiu_f1_1
+  - first:
+      213: -3182376394488229864
+    second: pixiu_f1_2
+  - first:
+      213: -6986984703878219924
+    second: pixiu_f1_3
+  - first:
+      213: 7533232551996120041
+    second: pixiu_f1_4
+  - first:
+      213: -1317260323296155837
+    second: pixiu_f1_5
+  - first:
+      213: -5977124565671585746
+    second: pixiu_f1_6
+  - first:
+      213: -7997327698878352067
+    second: pixiu_f1_7
+  - first:
+      213: 7483657671118120424
+    second: pixiu_f1_8
+  - first:
+      213: -947591206680904007
+    second: pixiu_f1_9
+  - first:
+      213: -8248406403315980453
+    second: pixiu_f1_10
+  - first:
+      213: -926044636964121676
+    second: pixiu_f1_11
+  - first:
+      213: -2903811296571461267
+    second: pixiu_f1_12
+  - first:
+      213: -4666771264278175226
+    second: pixiu_f1_13
+  - first:
+      213: 8093364797288269569
+    second: pixiu_f1_14
+  - first:
+      213: -3919487835083253238
+    second: pixiu_f1_15
+  - first:
+      213: -7700757159231146581
+    second: pixiu_f1_16
+  - first:
+      213: -6293780578063426498
+    second: pixiu_f1_17
+  - first:
+      213: -964519457347627578
+    second: pixiu_f1_18
+  - first:
+      213: -6547947363478269911
+    second: pixiu_f1_19
+  - first:
+      213: 9057786352895453085
+    second: pixiu_f1_20
+  - first:
+      213: 3531428323625298858
+    second: pixiu_f1_21
+  - first:
+      213: 1368071972706526495
+    second: pixiu_f1_22
+  - first:
+      213: -1177753549449918713
+    second: pixiu_f1_23
+  - first:
+      213: 8327136658290432288
+    second: pixiu_f1_24
+  - first:
+      213: -341746805398188737
+    second: pixiu_f1_25
+  - first:
+      213: -1835208147385946513
+    second: pixiu_f1_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pixiu_f1_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 19
+        width: 909
+        height: 910
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5c04796473d603a0800000000000000
+      internalID: -6699434898728154020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_1
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 917
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48c806691a4783570800000000000000
+      internalID: 8446629338494831748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_2
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 367
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 810d0f8b78de5d3d0800000000000000
+      internalID: -3182376394488229864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_3
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 359
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6730423e6e390f90800000000000000
+      internalID: -6986984703878219924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_4
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 255
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eb5320e71b6b8860800000000000000
+      internalID: 7533232551996120041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_5
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 244
+        width: 8
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 347673117b628bde0800000000000000
+      internalID: -1317260323296155837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_6
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 211
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2852ec20ecfc0da0800000000000000
+      internalID: -5977124565671585746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_7
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 226
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d35b6fb54d8c30190800000000000000
+      internalID: -7997327698878352067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_8
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 89
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e56f93700b4bd760800000000000000
+      internalID: 7483657671118120424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_9
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 82
+        width: 30
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9be308d61da79d2f0800000000000000
+      internalID: -947591206680904007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_10
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 71
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b572b4ff316c78d80800000000000000
+      internalID: -8248406403315980453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_11
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 55
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b3199f1f470623f0800000000000000
+      internalID: -926044636964121676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_12
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 53
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d617715c20793b7d0800000000000000
+      internalID: -2903811296571461267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_13
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 55
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 602e2b0c24c4c3fb0800000000000000
+      internalID: -4666771264278175226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_14
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 43
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 107c4041768615070800000000000000
+      internalID: 8093364797288269569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_15
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 25
+        width: 40
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ad560949e2b99c0800000000000000
+      internalID: -3919487835083253238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_16
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 41
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba53b7ef92a612590800000000000000
+      internalID: -7700757159231146581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_17
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 36
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3cd64ef8eff7a8a0800000000000000
+      internalID: -6293780578063426498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_18
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 19
+        width: 42
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c597dde9a65d92f0800000000000000
+      internalID: -964519457347627578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_19
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 31
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9201cefb0940125a0800000000000000
+      internalID: -6547947363478269911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_20
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 18
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d97e6bf92b8b3bd70800000000000000
+      internalID: 9057786352895453085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_21
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 19
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aab607b9957220130800000000000000
+      internalID: 3531428323625298858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_22
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 19
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f152758f53e5cf210800000000000000
+      internalID: 1368071972706526495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_23
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 24
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70705140367c7afe0800000000000000
+      internalID: -1177753549449918713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_24
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 22
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 029d881fbaeef8370800000000000000
+      internalID: 8327136658290432288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_25
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 19
+        width: 22
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3dcd15571fd14bf0800000000000000
+      internalID: -341746805398188737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixiu_f1_26
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 19
+        width: 21
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6e682ec9e70886e0800000000000000
+      internalID: -1835208147385946513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pixiu_f1_0: -6699434898728154020
+      pixiu_f1_1: 8446629338494831748
+      pixiu_f1_10: -8248406403315980453
+      pixiu_f1_11: -926044636964121676
+      pixiu_f1_12: -2903811296571461267
+      pixiu_f1_13: -4666771264278175226
+      pixiu_f1_14: 8093364797288269569
+      pixiu_f1_15: -3919487835083253238
+      pixiu_f1_16: -7700757159231146581
+      pixiu_f1_17: -6293780578063426498
+      pixiu_f1_18: -964519457347627578
+      pixiu_f1_19: -6547947363478269911
+      pixiu_f1_2: -3182376394488229864
+      pixiu_f1_20: 9057786352895453085
+      pixiu_f1_21: 3531428323625298858
+      pixiu_f1_22: 1368071972706526495
+      pixiu_f1_23: -1177753549449918713
+      pixiu_f1_24: 8327136658290432288
+      pixiu_f1_25: -341746805398188737
+      pixiu_f1_26: -1835208147385946513
+      pixiu_f1_3: -6986984703878219924
+      pixiu_f1_4: 7533232551996120041
+      pixiu_f1_5: -1317260323296155837
+      pixiu_f1_6: -5977124565671585746
+      pixiu_f1_7: -7997327698878352067
+      pixiu_f1_8: 7483657671118120424
+      pixiu_f1_9: -947591206680904007
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
