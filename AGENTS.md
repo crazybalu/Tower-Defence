@@ -36,6 +36,7 @@ Assets/
 │   ├── Entities/           # SpiritBeast(灵兽塔) / MeleeUnit(近战拦截) / HeroBeast(神兽英雄) /
 │   │                       # Enemy(妖物) / Projectile / FloatingText
 │   └── UI/                 # BuildBar(建造栏+点击分发)；SummonDock.cs.txt 为旧玩法归档，不参与编译
+├── WebGLTemplates/Shanhai/ # WebGL 发布模板（全视口 16:9 等比适配，无默认页脚）
 └── Settings/               # URP 配置、InputSystem actions
 ```
 

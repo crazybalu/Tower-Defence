@@ -40,6 +40,12 @@ namespace Prototype
         private Vector3 camBasePos;           // 相机初始位置（震屏基准）
         private float shakeTimer;             // 漏怪震屏剩余时间
 
+        // 横屏设计视野：宽 10.67 / 高 6（对应 16:9，策划案 §11.2 / §12.3）
+        private const float DesignHalfWidth = 5.335f;
+        private const float BaseOrthoSize = 3f;
+        private int lastScreenW;
+        private int lastScreenH;
+
         private void Awake()
         {
             Instance = this;
@@ -51,10 +57,24 @@ namespace Prototype
         {
             mainCam = Camera.main;
             if (mainCam != null) camBasePos = mainCam.transform.position;
+            FitCamera();
             BuildUI();
             // 神兽（英雄）开局现身于祭坛旁（策划案 §4.4）
             HeroBeast.Spawn();
             EnterPrepare(Balance.FirstPrep);
+        }
+
+        /// <summary>
+        /// 按当前画布宽高比调整正交相机视野：
+        /// 保证 16:9 设计宽度（10.67 世界单位）完整可见，窄屏时自动增大上下视野，避免顶/底栏被裁切。
+        /// </summary>
+        private void FitCamera()
+        {
+            if (mainCam == null || !mainCam.orthographic) return;
+            float aspect = mainCam.aspect;
+            if (aspect <= 0f) return;
+            // 宽屏（≥16:9）保持基准半高 3；窄屏按设计半宽反推半高
+            mainCam.orthographicSize = Mathf.Max(BaseOrthoSize, DesignHalfWidth / aspect);
         }
 
         /// <summary>进入波前准备阶段</summary>
@@ -68,6 +88,13 @@ namespace Prototype
         /// <summary>状态机推进：准备倒计时 → 刷怪 → 清场 → 波间 → 下一波/胜利</summary>
         private void Update()
         {
+            // 窗口尺寸变化（浏览器缩放/全屏切换）时重新适配相机视野
+            if (Screen.width != lastScreenW || Screen.height != lastScreenH)
+            {
+                lastScreenW = Screen.width;
+                lastScreenH = Screen.height;
+                FitCamera();
+            }
             UpdateFeedback();
             switch (State)
             {
