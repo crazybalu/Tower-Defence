@@ -17,8 +17,7 @@
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
-/[Bb]uild/
-/[Bb]uilds/
+
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 *.log
@@ -134,8 +133,8 @@ InitTestScene*.unity*
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
-[Bb]uild/
-[Bb]uilds/
+#[Bb]uild/
+#[Bb]uilds/
 [Ll]ogs/
 [Uu]ser[Ss]ettings/
 # 美术源文件目录中的大字体积备份文件
