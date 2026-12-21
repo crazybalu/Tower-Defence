@@ -19,7 +19,7 @@
 | 引擎 | Unity **6000.6.9f1**（Unity 6.x，API 差异先按此版本验证） |
 | 渲染 | 2D URP（`Assets/Settings/Renderer2D.asset`） |
 | 语言 | C#（`.NET Standard 2.1` profile） |
-| 目标平台 | WebGL（H5），竖屏为基准、PC 横向留白居中 |
+| 目标平台 | WebGL（H5），横屏 16:9 为基准；手机竖屏旋转引导 + 全屏横屏锁定，PC 等比留白居中 |
 | 编辑器插件 | MCP for Unity（`Assets/Plugins/NuGet`，支持 script/RQL/scene 工具链） |
 | 场景 | `Assets/Scenes/Prototype.unity`（灰盒原型主场景，由 `Assets/Editor/PrototypeSceneBuilder.cs` 程序化搭建） |
 
@@ -36,7 +36,7 @@ Assets/
 │   ├── Entities/           # SpiritBeast(灵兽塔) / MeleeUnit(近战拦截) / HeroBeast(神兽英雄) /
 │   │                       # Enemy(妖物) / Projectile / FloatingText
 │   └── UI/                 # BuildBar(建造栏+点击分发)；SummonDock.cs.txt 为旧玩法归档，不参与编译
-├── WebGLTemplates/Shanhai/ # WebGL 发布模板（全视口 16:9 等比适配，无默认页脚）
+├── WebGLTemplates/Shanhai/ # WebGL 发布模板（横屏铺满视口 + 竖屏旋转引导/全屏横屏锁定，无默认页脚）
 └── Settings/               # URP 配置、InputSystem actions
 ```
 

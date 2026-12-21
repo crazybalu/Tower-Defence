@@ -2,16 +2,55 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
     <title>山海灵阵</title>
     <style>
-      html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #141a23; }
-      #unity-container { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
-      #unity-canvas { display: block; background: #141a23; outline: none; }
+      html, body {
+        width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden;
+        background: #141a23;
+        -webkit-user-select: none; user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: none; overscroll-behavior: none;
+      }
+      #unity-container { position: fixed; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+      #unity-canvas { display: block; background: #141a23; outline: none; touch-action: none; }
       #unity-loading-bar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 220px; }
       #unity-progress-bar-empty { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.15); border-radius: 4px; overflow: hidden; }
       #unity-progress-bar-full { width: 0%; height: 100%; background: #e8b85c; }
       #unity-warning { position: absolute; left: 50%; top: 5%; transform: translateX(-50%); background: #fff; padding: 10px; display: none; z-index: 10; }
+
+      /* 竖屏旋转引导层：仅触屏设备竖屏打开时显示（策划案 §11.2 移动端横屏适配） */
+      #rotate-tip {
+        position: fixed; inset: 0; z-index: 20; display: none;
+        flex-direction: column; align-items: center; justify-content: center;
+        background: #141a23; color: #f3e3b8; text-align: center;
+        font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      }
+      #rotate-tip.show { display: flex; }
+      .rotate-phone {
+        position: relative; width: 44px; height: 78px; margin-bottom: 26px;
+        border: 3px solid #e8b85c; border-radius: 9px;
+        animation: rotateHint 1.8s ease-in-out infinite;
+      }
+      .rotate-phone::after {
+        content: ""; position: absolute; left: 50%; bottom: 5px; width: 12px; height: 3px;
+        margin-left: -6px; border-radius: 2px; background: #e8b85c;
+      }
+      @keyframes rotateHint {
+        0%, 20% { transform: rotate(0deg); }
+        55%, 100% { transform: rotate(-90deg); }
+      }
+      #rotate-tip .tip-title { font-size: 20px; letter-spacing: 2px; color: #f8e7bd; }
+      #rotate-tip .tip-sub { margin-top: 10px; font-size: 13px; color: rgba(243, 227, 184, 0.7); }
+      #enter-landscape-btn {
+        display: none; margin-top: 26px; padding: 11px 28px;
+        font-size: 16px; font-weight: bold; letter-spacing: 1px;
+        color: #1a2230; background: #e8b85c; border: none; border-radius: 24px;
+      }
+      #enter-landscape-btn.show { display: inline-block; }
     </style>
   </head>
   <body>
@@ -22,24 +61,122 @@
       </div>
       <div id="unity-warning"></div>
     </div>
+    <!-- 竖屏旋转引导层 -->
+    <div id="rotate-tip">
+      <div class="rotate-phone"></div>
+      <div class="tip-title">请横屏游玩《山海灵阵》</div>
+      <div class="tip-sub" id="rotate-sub">旋转手机至横屏，画面将自动铺满全屏</div>
+      <button id="enter-landscape-btn" type="button">全屏横屏进入</button>
+    </div>
     <script>
       var canvas = document.querySelector("#unity-canvas");
+      var rotateTip = document.querySelector("#rotate-tip");
+      var rotateSub = document.querySelector("#rotate-sub");
+      var enterBtn = document.querySelector("#enter-landscape-btn");
 
-      // 16:9 等比适配：画布始终完整显示在视口内（窗口非 16:9 时以深色底补齐），避免画面内容被裁切
+      var DESIGN_RATIO = 16 / 9;
+      // 触屏设备判定：桌面窄窗口不触发旋转引导
+      var isTouchDevice = window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
+      // 是否支持全屏 + 横屏方向锁定（Android Chrome 等；iOS Safari 不支持则只提示手动横置）
+      var canLockLandscape = !!(screen.orientation && screen.orientation.lock &&
+        (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen));
+      var autoFullscreenTried = false;
+
+      /** 当前是否竖屏（高 > 宽） */
+      function isPortrait() {
+        return window.innerHeight > window.innerWidth;
+      }
+
+      /**
+       * 画布尺寸适配：
+       * - 横屏宽屏（宽高比 ≥ 16:9，含手机横屏）：画布铺满整个视口，无黑边；
+       * - 窄屏（竖屏 / 4:3 平板 / 桌面非 16:9 窗口）：按 16:9 等比缩放居中，避免画面裁切。
+       */
       function resizeCanvas() {
         var vw = window.innerWidth;
         var vh = window.innerHeight;
-        var w = vw;
-        var h = w * 9 / 16;
-        if (h > vh) {
+        var w, h;
+        if (vw / vh >= DESIGN_RATIO) {
+          w = vw;
           h = vh;
-          w = h * 16 / 9;
+        } else {
+          h = vh;
+          w = vh * DESIGN_RATIO;
         }
         canvas.style.width = Math.floor(w) + "px";
         canvas.style.height = Math.floor(h) + "px";
       }
-      window.addEventListener("resize", resizeCanvas);
-      resizeCanvas();
+
+      /** 根据设备类型与屏幕方向切换竖屏旋转引导层的显示状态 */
+      function updateOrientationTip() {
+        if (isTouchDevice && isPortrait()) {
+          rotateTip.classList.add("show");
+        } else {
+          rotateTip.classList.remove("show");
+        }
+      }
+
+      /** 视口变化统一入口：重算画布尺寸并刷新旋转引导 */
+      function handleViewportChange() {
+        resizeCanvas();
+        updateOrientationTip();
+      }
+
+      /** 请求全屏并尝试锁定横屏（需在用户手势内调用），返回 Promise */
+      function requestLandscapeFullscreen() {
+        var root = document.documentElement;
+        var req = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (!req) {
+          return Promise.reject(new Error("fullscreen unsupported"));
+        }
+        return Promise.resolve(req.call(root)).then(function () {
+          if (screen.orientation && screen.orientation.lock) {
+            return screen.orientation.lock("landscape");
+          }
+        });
+      }
+
+      // "全屏横屏进入"按钮：全屏 + 方向锁成功后浏览器自动转横屏，引导层随 resize 自动隐藏
+      enterBtn.addEventListener("click", function () {
+        requestLandscapeFullscreen().then(function () {
+          handleViewportChange();
+        }).catch(function () {
+          rotateSub.textContent = "请旋转手机至横屏，画面将自动铺满全屏";
+        });
+      });
+      if (canLockLandscape) {
+        enterBtn.classList.add("show");
+      }
+
+      /**
+       * 横屏触屏设备首次触摸画面时自动尝试进入全屏，隐藏浏览器地址栏扩大可视区域。
+       * 非全屏 API / 被拒绝时静默忽略，不影响正常游玩。
+       */
+      function tryAutoFullscreen() {
+        if (autoFullscreenTried || !isTouchDevice || isPortrait()) return;
+        autoFullscreenTried = true;
+        var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        if (fsEl) return;
+        var root = document.documentElement;
+        var req = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (!req) return;
+        try {
+          var p = req.call(root);
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {}
+      }
+      canvas.addEventListener("pointerdown", tryAutoFullscreen, { passive: true });
+
+      window.addEventListener("resize", handleViewportChange);
+      // orientationchange 触发时部分浏览器尺寸尚未更新，延时再算一次
+      window.addEventListener("orientationchange", function () {
+        handleViewportChange();
+        setTimeout(handleViewportChange, 150);
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", handleViewportChange);
+      }
+      handleViewportChange();
 
       // 临时提示条（warning 5 秒后消失，error 常驻）
       function unityShowBanner(msg, type) {
