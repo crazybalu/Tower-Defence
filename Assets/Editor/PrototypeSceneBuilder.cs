@@ -160,7 +160,7 @@ namespace PrototypeEditor
             var audio = audioGo.AddComponent<AudioManager>();
             AssignClips(audio, "bgmClips", new[]
             {
-                AudioDir + "/Bgm/bgm_battle.wav", AudioDir + "/Bgm/bgm_boss.wav",
+                AudioDir + "/Bgm/bgm_battle.mp3", AudioDir + "/Bgm/bgm_boss.wav",
                 AudioDir + "/Bgm/bgm_victory.wav", AudioDir + "/Bgm/bgm_defeat.wav"
             });
             AssignClips(audio, "sfxClips", new[]

@@ -879,7 +879,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Prototype.AudioManager
   bgmClips:
-  - {fileID: 8300000, guid: 97b975bbe98876d4aa9bcef47312c4c3, type: 3}
+  - {fileID: 8300000, guid: 6bee94c9d153f8a45b4667bbefbc4794, type: 3}
   - {fileID: 8300000, guid: 4d58bcee415a2ff419b4cd55967c8076, type: 3}
   - {fileID: 8300000, guid: 90c8e08cc3b35c64e95159ebd3c9f504, type: 3}
   - {fileID: 8300000, guid: 06f38f279afb741448eb1d1c780b922b, type: 3}

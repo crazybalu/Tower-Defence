@@ -108,3 +108,33 @@ Assets/
 | 灵力经济 | `Assets/Scripts/Prototype/Core/EconomyManager.cs` |
 | 音频（BGM/SFX/静音） | `Assets/Scripts/Prototype/Core/AudioManager.cs`（音频资源 `Assets/Audio/`） |
 | 场景重建 | Unity 菜单运行 `PrototypeSceneBuilder`（`Assets/Editor/`） |
+| WebGL 构建 | 见 §10「WebGL 构建」 |
+
+## 10. WebGL 构建（AI 快速构建）
+
+前置条件：Unity Editor 已打开本项目（`Tower Defence`）且 MCP for Unity 已连接；打开的场景已保存（`Assets/Scenes/Prototype.unity`）。
+
+1. 调用 MCP 工具 `mcp_unityMCP_manage_build` 触发构建（异步，返回 `job_id`）：
+
+```json
+{
+  "action": "build",
+  "target": "webgl",
+  "output_path": "e:/game/Tower Defence/Builds/WebGL",
+  "options": "[\"detailed_report\"]"
+}
+```
+
+2. 轮询进度直到 `result = "succeeded"`（单次构建约 1~4 分钟，任务 ID 用同参数 `job_id` 传入）：
+
+```json
+{ "action": "status", "job_id": "<上一步返回的 job_id>" }
+```
+
+3. 验证产物：`Builds/WebGL/Build/WebGL.data.unityweb` 等文件修改时间为本次构建时间；确认 `errors` 和 `warnings` 均为 0。
+
+注意：
+- 输出目录固定为 `Builds/WebGL`（构建脚本清单仅含 `Assets/Scenes/Prototype.unity`）；
+- 若刚改动资源（如音频替换、贴图增删），先等待 Unity 完成资源刷新/编译，再触发构建；
+- 构建失败时先读 `Library/BuildHistory/<最新时间目录>/BuildReportSummary.json` 与 Console 错误定位原因；
+- 命令行备选：`unity-mcp-cli.cmd run-tool manage_build --input <json文件>`（需全局安装 `unity-mcp-cli`）。
