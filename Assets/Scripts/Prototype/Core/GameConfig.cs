@@ -129,6 +129,18 @@ namespace Prototype
         public const float MeleeHpBarScale = 0.5f;     // 近战血条世界宽度缩放（匹配缩小后体型）
         public const float NodePlatformScale = 0.5f;   // 阵眼石台缩放
         public const float NodeRingScale = 0.42f;      // 阵眼呼吸环缩放
+
+        // ---- 音频（策划案 §11.3）----
+        public const float BgmVolume = 0.35f;          // BGM 基准音量
+        public const float SfxVolume = 0.7f;           // SFX 基准音量
+        public const float BgmFadeTime = 0.8f;         // BGM 交叉淡入淡出时长（秒）
+        public const float SfxPitchVariance = 0.05f;   // 战斗音效随机音高幅度（±5%）
+        public const float SfxAttackThrottle = 0.06f;  // 攻击音效最短间隔（秒）
+        public const float SfxHitThrottle = 0.07f;     // 受击音效最短间隔（秒）
+        public const float SfxCounterThrottle = 0.12f; // 五行克制音效最短间隔（秒）
+        public const float SfxDeathThrottle = 0.08f;   // 死亡音效最短间隔（秒）
+        public const float SfxDefaultThrottle = 0.03f; // 其他音效最短间隔（秒）
+        public const int SfxPoolSize = 8;              // SFX 复用音源池大小
     }
 
     /// <summary>五行工具函数</summary>

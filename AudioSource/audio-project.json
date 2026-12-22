@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "runtime": "3.14.1",
+  "profile": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "bits": 16
+  }
+}

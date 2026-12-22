@@ -50,6 +50,7 @@ namespace Prototype
             var beast = go.AddComponent<SpiritBeast>();
             beast.Setup(data, nodeIndex);
             BoardManager.Instance.PlaceBeast(beast, nodeIndex);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.Build);
             return beast;
         }
 
@@ -174,6 +175,7 @@ namespace Prototype
             bool slow = Data.beastClass == BeastClass.Bind;
             float splash = Data.beastClass == BeastClass.Sweep ? Balance.SweepRadius : 0f;
             Projectile.Create(transform.position, target, this, slow, splash);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.AttackRanged);
             if (anim != null && frames != null && frames.attack != null)
                 anim.PlayOnce(frames.attack, Balance.AttackFps, frames.idle);
         }
@@ -206,6 +208,7 @@ namespace Prototype
             if (Melee != null) Melee.RestoreMaxHp(Balance.UpgradeMultiplier);
             levelText.text = "Lv" + Level;
             EffectFactory.UpgradePulse(transform.position);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.Upgrade);
             return true;
         }
 
@@ -215,6 +218,7 @@ namespace Prototype
             EconomyManager.Instance.Add(Refund);
             BoardManager.Instance.RemoveBeast(this);
             if (Melee != null) Melee.Stop();
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.Demolish);
             Destroy(gameObject);
         }
 

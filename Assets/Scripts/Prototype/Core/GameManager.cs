@@ -59,6 +59,8 @@ namespace Prototype
             if (mainCam != null) camBasePos = mainCam.transform.position;
             FitCamera();
             BuildUI();
+            // 战斗背景音乐（WebGL 下由 AudioManager 等待首次交互后起播，策划案 §11.3）
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayBgm(BgmId.Battle);
             // 神兽（英雄）开局现身于祭坛旁（策划案 §4.4）
             HeroBeast.Spawn();
             EnterPrepare(Balance.FirstPrep);
@@ -170,6 +172,23 @@ namespace Prototype
                 bannerText.text = "第 " + CurrentWave + " 波" + tag;
                 bannerTimer = Balance.WaveBannerTime;
             }
+            // 波次音效与首领曲切换（精英波用升调波次号角区分，策划案 §11.3）
+            if (AudioManager.Instance != null)
+            {
+                if (CurrentWave == Balance.BossWave)
+                {
+                    AudioManager.Instance.PlayBgm(BgmId.Boss);
+                    AudioManager.Instance.PlaySfx(SfxId.BossWave);
+                }
+                else if (CurrentWave == Balance.EliteWave)
+                {
+                    AudioManager.Instance.PlaySfx(SfxId.WaveStart, 1.15f);
+                }
+                else
+                {
+                    AudioManager.Instance.PlaySfx(SfxId.WaveStart);
+                }
+            }
             RefreshUI();
         }
 
@@ -193,9 +212,10 @@ namespace Prototype
                 shrineText.color = Color.red;
                 Invoke(nameof(RestoreShrineColor), 0.35f);
             }
-            // 漏怪反馈：全屏红闪 + 相机震屏（策划案 §11.2）
+            // 漏怪反馈：全屏红闪 + 相机震屏 + 警报音（策划案 §11.2 / §11.3）
             if (flashRenderer != null) flashRenderer.color = new Color(0.9f, 0.15f, 0.1f, 0.35f);
             shakeTimer = Balance.LeakShakeTime;
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.Leak);
             if (ShrineQi <= 0)
             {
                 ShrineQi = 0;
@@ -210,17 +230,19 @@ namespace Prototype
             if (shrineText != null) shrineText.color = Color.white;
         }
 
-        /// <summary>胜利结算（灰盒：显示结果 + 重开入口）</summary>
+        /// <summary>胜利结算（灰盒：显示结果 + 重开入口 + 胜利乐句）</summary>
         private void EnterVictory()
         {
             State = BattleState.Victory;
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayBgm(BgmId.Victory);
             RefreshUI();
         }
 
-        /// <summary>失败结算</summary>
+        /// <summary>失败结算（切入失败乐句）</summary>
         private void EnterDefeat()
         {
             State = BattleState.Defeat;
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayBgm(BgmId.Defeat);
             RefreshUI();
         }
 
@@ -228,7 +250,10 @@ namespace Prototype
         public void SpeedUp()
         {
             if (State == BattleState.Prepare || State == BattleState.Intermission)
+            {
                 stateTimer = 0.01f;
+                if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.Click);
+            }
         }
 
         /// <summary>构建顶部 UI（波次/灵韵/状态文字、加速按钮、重开按钮）</summary>
@@ -302,6 +327,22 @@ namespace Prototype
             // 按钮标签创建在按钮世界位置，SetParent(true) 保持世界坐标不再叠加
             var lbl = MakeText(new Vector3(4.7f, 2.6f, 0f), "加速", 20);
             lbl.transform.SetParent(btnGo.transform, true);
+
+            // 静音切换按钮（顶栏中部空位，状态持久化，策划案 §11.3）
+            var muteGo = new GameObject("MuteButton");
+            muteGo.transform.position = new Vector3(0.3f, 2.6f, 0f);
+            var muteSr = muteGo.AddComponent<SpriteRenderer>();
+            muteSr.sprite = buttonSprite;
+            muteSr.sortingOrder = 6;
+            muteSr.transform.localScale = new Vector3(1.2f, 1.2f, 1f);
+            var muteCol = muteGo.AddComponent<BoxCollider2D>();
+            muteCol.size = new Vector2(0.7f, 0.35f);
+            var muteLabel = MakeText(new Vector3(0.3f, 2.6f, 0f), "声音", 20);
+            muteLabel.transform.SetParent(muteGo.transform, true);
+            var muteBtn = muteGo.AddComponent<MuteButton>();
+            muteBtn.sr = muteSr;
+            muteBtn.label = muteLabel;
+            muteBtn.Refresh();
 
             // 胜负后重开按钮（初始隐藏）
             var rsGo = new GameObject("Restart");
@@ -379,6 +420,36 @@ namespace Prototype
 
         /// <summary>由底部输入分发器转发点击（项目仅启用 Input System，OnMouseDown 不触发）</summary>
         public void Press() => gm.SpeedUp();
+    }
+
+    /// <summary>静音切换按钮组件（顶栏）：切换全局静音并持久化（策划案 §11.3）</summary>
+    public class MuteButton : MonoBehaviour
+    {
+        public SpriteRenderer sr;   // 按钮底图（静音时置灰）
+        public TextMesh label;      // 按钮文字（声音/已静音）
+
+        private static readonly Color MutedColor = new Color(0.55f, 0.55f, 0.55f); // 静音态置灰
+
+        /// <summary>点击切换静音（兼容编辑器鼠标事件）</summary>
+        private void OnMouseDown() => Press();
+
+        /// <summary>由底部输入分发器转发点击（项目仅启用 Input System，OnMouseDown 不触发）</summary>
+        public void Press()
+        {
+            if (AudioManager.Instance == null) return;
+            AudioManager.Instance.ToggleMute();
+            Refresh();
+            // 取消静音时给出点击反馈（静音状态下由全局音量屏蔽）
+            AudioManager.Instance.PlaySfx(SfxId.Click);
+        }
+
+        /// <summary>按当前静音状态刷新文字与置灰态</summary>
+        public void Refresh()
+        {
+            bool muted = AudioManager.Instance != null && AudioManager.Instance.Muted;
+            if (label != null) label.text = muted ? "静音" : "声音";
+            if (sr != null) sr.color = muted ? MutedColor : Color.white;
+        }
     }
 
     /// <summary>重开按钮组件</summary>

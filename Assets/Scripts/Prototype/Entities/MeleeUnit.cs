@@ -222,6 +222,7 @@ namespace Prototype
             cooldown -= Time.deltaTime;
             if (cooldown > 0f) return;
             cooldown = interval();
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.AttackMelee);
             // 攻击动作：伤害在出手帧结算（与蛇扑动作同步）；无帧组时立即结算
             if (anim != null && frames != null && frames.attack != null && frames.attack.Length > 0)
             {

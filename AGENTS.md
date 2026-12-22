@@ -28,11 +28,12 @@
 ```
 Assets/
 ├── Art/Prototype/          # 灰盒占位贴图（altar/cell/rift/yao/mushu 等）
-├── Editor/PrototypeSceneBuilder.cs   # 场景程序化搭建（编辑器脚本）
+├── Audio/                  # 音频资源：Bgm/ 背景音乐、Sfx/ 短音效（策划案 §11.3）
+├── Editor/PrototypeSceneBuilder.cs   # 场景程序化搭建（编辑器脚本，注入音频引用）
 ├── Scenes/Prototype.unity  # 灰盒主场景
 ├── Scripts/Prototype/
 │   ├── Core/               # GameManager(状态机) / BoardManager(阵眼) / WaveManager /
-│   │                       # EconomyManager(灵力) / BeastData / GameConfig(Balance) / PrototypeAssets / PointerUtil
+│   │                       # EconomyManager(灵力) / AudioManager(音频) / BeastData / GameConfig(Balance) / PrototypeAssets / PointerUtil
 │   ├── Entities/           # SpiritBeast(灵兽塔) / MeleeUnit(近战拦截) / HeroBeast(神兽英雄) /
 │   │                       # Enemy(妖物) / Projectile / FloatingText
 │   └── UI/                 # BuildBar(建造栏+点击分发)；SummonDock.cs.txt 为旧玩法归档，不参与编译
@@ -105,4 +106,5 @@ Assets/
 | 近战拦截/神兽英雄 | `Assets/Scripts/Prototype/Entities/MeleeUnit.cs` / `HeroBeast.cs` |
 | 波次与刷怪 | `Assets/Scripts/Prototype/Core/WaveManager.cs` |
 | 灵力经济 | `Assets/Scripts/Prototype/Core/EconomyManager.cs` |
+| 音频（BGM/SFX/静音） | `Assets/Scripts/Prototype/Core/AudioManager.cs`（音频资源 `Assets/Audio/`） |
 | 场景重建 | Unity 菜单运行 `PrototypeSceneBuilder`（`Assets/Editor/`） |

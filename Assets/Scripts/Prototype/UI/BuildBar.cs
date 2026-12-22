@@ -143,11 +143,13 @@ namespace Prototype
             var hits = Physics2D.OverlapPointAll(world); // 仅点击帧分配，不在每帧路径上
             GameManager gm = GameManager.Instance;
 
-            // 结算后只响应重开按钮
+            // 结算后只响应重开/静音按钮
             for (int i = 0; i < hits.Length; i++)
             {
                 var restart = hits[i].GetComponent<RestartButton>();
                 if (restart != null) { restart.Press(); return; }
+                var mute = hits[i].GetComponent<MuteButton>();
+                if (mute != null) { mute.Press(); return; }
             }
             if (gm == null || gm.IsOver) return;
 
@@ -177,16 +179,23 @@ namespace Prototype
             if (b.kind == KindSkill)
             {
                 HeroBeast hero = HeroBeast.Instance;
-                // 阵亡或冷却中不可释放
-                if (hero == null || !hero.TryCastSkill()) Hint("神兽技能尚未就绪", 1.2f);
+                // 阵亡或冷却中不可释放（拒绝提示音，技能释放音由 HeroBeast 播放）
+                if (hero == null || !hero.TryCastSkill())
+                {
+                    if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.Deny);
+                    Hint("神兽技能尚未就绪", 1.2f);
+                }
                 return;
             }
             if (b.kind == KindUpgrade)
             {
-                // 资源不足：保持菜单并提示缺口
+                // 资源不足：保持菜单并提示缺口（升级成功音由 SpiritBeast 播放）
                 if (selectedTower == null || selectedTower.IsMaxLevel) return;
                 if (!selectedTower.TryUpgrade())
+                {
+                    if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.Deny);
                     Hint("灵力不足，还差 " + Lack(selectedTower.UpgradeCost), 1.5f);
+                }
                 return;
             }
             if (b.kind == KindDemolish)
@@ -210,8 +219,13 @@ namespace Prototype
             bool same = selectedBuild == index;
             CloseAll();
             // 相同槽位：仅取消，不重新选中
-            if (same) return;
+            if (same)
+            {
+                if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.Click);
+                return;
+            }
             selectedBuild = index;
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.Select);
             BeastData d = BeastDatabase.Team[index];
             Hint("点击空阵眼建造「" + d.beastName + "」\n再点建造槽可取消", 0f);
             ApplySlotStates();
@@ -229,6 +243,7 @@ namespace Prototype
             // 资源不足：不弹付费引导，只提示缺口（策划案 §8 三段式）
             if (!EconomyManager.Instance.TrySpend(d.BuildCost))
             {
+                if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.Deny);
                 Hint("灵力不足，还差 " + Lack(d.BuildCost), 1.5f);
                 return;
             }
@@ -242,7 +257,8 @@ namespace Prototype
         {
             if (heroSelected && HeroBeast.Instance != null)
             {
-                HeroBeast.Instance.Command(world);
+                if (HeroBeast.Instance.Command(world) && AudioManager.Instance != null)
+                    AudioManager.Instance.PlaySfx(SfxId.Click);
                 CloseAll();
                 return;
             }
@@ -255,6 +271,7 @@ namespace Prototype
             CloseAll();
             if (tower == null) return;
             selectedTower = tower;
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.Select);
             tower.ShowRange();
             Vector3 p = tower.Home;
             upButton.transform.position = p + new Vector3(-0.9f, 0.7f, 0f);
@@ -272,6 +289,7 @@ namespace Prototype
             if (hero.IsDown) return;
             heroSelected = true;
             hero.IsSelected = true;
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.Select);
             BoardManager.Instance.ShowRange(hero.Home, Balance.HeroAggroRange, Color.white);
             Hint("点击棋盘移动玄武", 0f);
         }

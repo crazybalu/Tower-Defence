@@ -219,6 +219,10 @@ namespace Prototype
             float final = rawDamage * mult;
             Hp -= final;
 
+            // 命中音效：五行克制用独立音色强化压制反馈（节流由 AudioManager 统一处理）
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlaySfx(mult > 1f ? SfxId.Counter : SfxId.Hit);
+
             // 克制伤害用攻击方元素色高亮显示（策划案 §4.5 手感要求）
             Color c = mult > 1f ? ElementUtil.GetColor(attackerElement) * 1.4f : Color.white;
             FloatingText.Show(transform.position + Vector3.up * 0.5f, Mathf.RoundToInt(final).ToString(), c);
@@ -237,6 +241,8 @@ namespace Prototype
                          : Balance.KillQiNormal;
             EconomyManager.Instance?.Add(reward);
             GameManager.Instance?.OnEnemyKilled(this);
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlaySfx(SfxId.EnemyDie, grade == Grade.Boss ? 0.8f : 1f);
             Destroy(gameObject);
         }
 

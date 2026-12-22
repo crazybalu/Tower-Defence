@@ -17,6 +17,7 @@ namespace PrototypeEditor
     {
         private const string ArtDir = "Assets/Art/Prototype";
         private const string RawDir = "Assets/Art/Prototype/Raw";
+        private const string AudioDir = "Assets/Audio";
         private const string ScenePath = "Assets/Scenes/Prototype.unity";
 
         [MenuItem("Prototype/Build Scene")]
@@ -154,6 +155,27 @@ namespace PrototypeEditor
             mgrGo.AddComponent<WaveManager>();
             mgrGo.AddComponent<EconomyManager>();
 
+            // 音频总控（独立对象）：BGM/SFX 数组顺序与 AudioManager 枚举严格一致（策划案 §11.3）
+            var audioGo = new GameObject("AudioManager");
+            var audio = audioGo.AddComponent<AudioManager>();
+            AssignClips(audio, "bgmClips", new[]
+            {
+                AudioDir + "/Bgm/bgm_battle.wav", AudioDir + "/Bgm/bgm_boss.wav",
+                AudioDir + "/Bgm/bgm_victory.wav", AudioDir + "/Bgm/bgm_defeat.wav"
+            });
+            AssignClips(audio, "sfxClips", new[]
+            {
+                AudioDir + "/Sfx/sfx_build.wav", AudioDir + "/Sfx/sfx_upgrade.wav",
+                AudioDir + "/Sfx/sfx_demolish.wav", AudioDir + "/Sfx/sfx_deny.wav",
+                AudioDir + "/Sfx/sfx_attack_ranged.wav", AudioDir + "/Sfx/sfx_attack_melee.wav",
+                AudioDir + "/Sfx/sfx_hit.wav", AudioDir + "/Sfx/sfx_counter.wav",
+                AudioDir + "/Sfx/sfx_enemy_die.wav", AudioDir + "/Sfx/sfx_leak.wav",
+                AudioDir + "/Sfx/sfx_wave_start.wav", AudioDir + "/Sfx/sfx_boss_wave.wav",
+                AudioDir + "/Sfx/sfx_hero_skill.wav", AudioDir + "/Sfx/sfx_hero_down.wav",
+                AudioDir + "/Sfx/sfx_hero_respawn.wav", AudioDir + "/Sfx/sfx_click.wav",
+                AudioDir + "/Sfx/sfx_select.wav"
+            });
+
             // 建造栏（含神兽技能键、灵力条与全局点击分发）
             var dockGo = new GameObject("BuildBar");
             var dock = dockGo.AddComponent<BuildBar>();
@@ -185,6 +207,22 @@ namespace PrototypeEditor
         {
             var so = new SerializedObject(target);
             so.FindProperty(fieldName).objectReferenceValue = sprite;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>按资源路径批量加载音频并赋给目标组件的 [SerializeField] 数组字段（缺失时记录警告）</summary>
+        private static void AssignClips(Object target, string fieldName, string[] assetPaths)
+        {
+            var so = new SerializedObject(target);
+            var prop = so.FindProperty(fieldName);
+            if (prop == null) { Debug.LogWarning("[PrototypeSceneBuilder] Missing audio field: " + fieldName); return; }
+            prop.arraySize = assetPaths.Length;
+            for (int i = 0; i < assetPaths.Length; i++)
+            {
+                var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(assetPaths[i]);
+                if (clip == null) Debug.LogWarning("[PrototypeSceneBuilder] Missing audio clip: " + assetPaths[i]);
+                prop.GetArrayElementAtIndex(i).objectReferenceValue = clip;
+            }
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 

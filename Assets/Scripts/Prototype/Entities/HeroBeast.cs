@@ -108,6 +108,7 @@ namespace Prototype
             body.enabled = false;
             IsSelected = false;
             EffectFactory.UpgradePulse(transform.position);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.HeroDown);
         }
 
         /// <summary>重生：回到祭坛旁并恢复显示</summary>
@@ -116,6 +117,7 @@ namespace Prototype
             transform.position = AltarSide;
             body.enabled = true;
             EffectFactory.UpgradePulse(transform.position);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.HeroRespawn);
         }
 
         /// <summary>下达移动指令（阵亡期间不可指挥）；返回是否受理</summary>
@@ -156,6 +158,7 @@ namespace Prototype
             // 自愈
             Melee.Heal(Melee.MaxHp * Balance.HeroSkillHeal);
             EffectFactory.SweepRing(center, Data.element);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.HeroSkill);
             return true;
         }
 
